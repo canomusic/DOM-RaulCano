@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Tienda JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mi Tienda JS</h1>
+  </header>
+  <main class="container">
+    <aside class="filters">
+      <h2>Filtros</h2>
+      <!-- Aquí puedes añadir filtros reales -->
+      <div class="filter-group">
+        <label>Precio máximo: <input type="range" id="maxPrice" min="0" max="1000" value="1000"></label>
+        <span id="priceValue">1000 €</span>
+      </div>
+    </aside>
+    <section id="products" class="products"></section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Mi Tienda JS</p>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

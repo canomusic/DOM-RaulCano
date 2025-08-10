@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ejercicio DOM</title>
+</head>
+<body>
+  <h2 class="fn-insert-here"></h2>
+  <p class="fn-remove-me">Eliminame!</p>
+  <p>No me elimines!</p>
+  <p>No me elimines!</p>
+  <p class="fn-remove-me">Eliminame!</p>
+  <p>No me elimines!</p>
+  <p class="fn-remove-me">Eliminame!</p>
+  <p class="fn-remove-me">Eliminame!</p>
+  <p>No me elimines!</p>
+  <div></div><div></div>
+  <div class="fn-insert-here"></div>
+  <div class="fn-insert-here"></div>
+
+  <script>
+    // 2.1 Inserta dinámicamente un div vacío
+    const divEmpty = document.createElement('div');
+    document.body.appendChild(divEmpty);
+
+    // 2.2 Inserta un div que contenga una p
+    const divWithP = document.createElement('div');
+    const pInsideDiv = document.createElement('p');
+    divWithP.appendChild(pInsideDiv);
+    document.body.appendChild(divWithP);
+
+    // 2.3 Inserta un div que contenga 6 p usando loop
+    const divWith6P = document.createElement('div');
+    for(let i = 1; i <= 6; i++) {
+      const p = document.createElement('p');
+      p.textContent = `Párrafo ${i}`;
+      divWith6P.appendChild(p);
+    }
+    document.body.appendChild(divWith6P);
+
+    // 2.4 Inserta una p con el texto 'Soy dinámico!'
+    const pDinamico = document.createElement('p');
+    pDinamico.textContent = 'Soy dinámico!';
+    document.body.appendChild(pDinamico);
+
+    // 2.5 Inserta en el h2 con clase .fn-insert-here el texto 'Wubba Lubba dub dub'
+    const h2Fn = document.querySelector('h2.fn-insert-here');
+    if(h2Fn) {
+      h2Fn.textContent = 'Wubba Lubba dub dub';
+    }
+
+    // 2.6 Crear ul > li con textos del array
+    const apps = ['Facebook', 'Netflix', 'Instagram', 'Snapchat', 'Twitter'];
+    const ul = document.createElement('ul');
+    apps.forEach(app => {
+      const li = document.createElement('li');
+      li.textContent = app;
+      ul.appendChild(li);
+    });
+    document.body.appendChild(ul);
+
+    // 2.7 Elimina todos los nodos con clase .fn-remove-me
+    const nodesToRemove = document.querySelectorAll('.fn-remove-me');
+    nodesToRemove.forEach(node => node.remove());
+
+    // 2.8 Inserta una p con texto 'Voy en medio!' entre los dos div
+    const divs = document.querySelectorAll('body > div');
+    if(divs.length >= 2) {
+      const pMiddle = document.createElement('p');
+      pMiddle.textContent = 'Voy en medio!';
+      // Insertar entre el primer y segundo div:
+      divs[0].after(pMiddle);
+    }
+
+    // 2.9 Inserta p con texto 'Voy dentro!' dentro de todos los div con clase .fn-insert-here
+    const divsFnInsert = document.querySelectorAll('div.fn-insert-here');
+    divsFnInsert.forEach(div => {
+      const pInside = document.createElement('p');
+      pInside.textContent = 'Voy dentro!';
+      div.appendChild(pInside);
+    });
+  </script>
+</body>
+</html>
